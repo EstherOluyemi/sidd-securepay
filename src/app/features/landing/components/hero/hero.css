@@ -1,0 +1,12 @@
+.hero-flare {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(224, 231, 255, 0.45), transparent 65%),
+    linear-gradient(
+      115deg,
+      transparent 10%,
+      rgba(224, 231, 255, 0.35) 28%,
+      transparent 45%,
+      rgba(219, 234, 254, 0.3) 65%,
+      transparent 82%
+    );
+}

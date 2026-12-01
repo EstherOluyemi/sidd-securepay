@@ -1,23 +1,50 @@
-<header class="w-full border-b border-gray-100 bg-white">
-    <nav class="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-4" aria-label="Main navigation">
+<header class="sticky top-0 z-30 w-full bg-white">
+    <nav class="relative mx-auto flex h-21 max-w-[1200px] items-center justify-between px-6"
+        aria-label="Main navigation">
 
-        <a href="#top" aria-label="SecurePay home" (click)="closeMenu()">
-            <img src="/images/securepay-logo.png" alt="SecurePay" width="160" height="40"
-                class="h-9 w-auto object-contain" />
+        <a href="#top" aria-label="SecurePay home" (click)="closeMenu()" class="shrink-0">
+            <img src="/images/securepay-logo.png" alt="SecurePay" width="772" height="158"
+                class="h-[27px] w-[132px] object-contain" />
         </a>
 
-        <div class="hidden items-center gap-8 md:flex">
-            <a href="#solutions" class="text-sm font-medium text-gray-700 hover:text-blue-600">Product</a>
-            <a href="#pricing" class="text-sm font-medium text-gray-700 hover:text-blue-600">Pricing</a>
-            <a href="#resources" class="text-sm font-medium text-gray-700 hover:text-blue-600">Resources</a>
-            <a href="#documentation" class="text-sm font-medium text-gray-700 hover:text-blue-600">Documentation</a>
+        <div class="hidden items-center gap-6 md:flex">
+            <a href="#solutions"
+                class="inline-flex items-center gap-1.5 font-['Inter',sans-serif] text-[15px] font-medium tracking-[-0.01em] text-[#444444] transition-colors duration-300 hover:text-[#5b71eb]">
+                <span>Product</span>
+                <svg class="h-3.5 w-3.5 text-[#aaaaaa]" viewBox="0 0 14 14" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 5.5 7 9.5l4-4" />
+                </svg>
+            </a>
+
+            <a href="#pricing"
+                class="font-['Inter',sans-serif] text-[15px] font-medium tracking-[-0.01em] text-[#444444] transition-colors duration-300 hover:text-[#5b71eb]">
+                Pricing
+            </a>
+
+            <a href="#resources"
+                class="inline-flex items-center gap-1.5 font-['Inter',sans-serif] text-[15px] font-medium tracking-[-0.01em] text-[#444444] transition-colors duration-300 hover:text-[#5b71eb]">
+                <span>Resources</span>
+                <svg class="h-3.5 w-3.5 text-[#aaaaaa]" viewBox="0 0 14 14" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 5.5 7 9.5l4-4" />
+                </svg>
+            </a>
+
+            <a href="#documentation"
+                class="font-['Inter',sans-serif] text-[15px] font-medium tracking-[-0.01em] text-[#444444] transition-colors duration-300 hover:text-[#5b71eb]">
+                Documentation
+            </a>
         </div>
 
-        <div class="hidden items-center gap-6 md:flex">
-            <a href="#signin" class="text-sm font-medium text-gray-700 hover:text-blue-600">Sign in</a>
+        <div class="hidden items-center gap-4 md:flex">
+            <a href="#signin"
+                class="inline-flex w-[100px] items-center justify-center rounded-[4px] border border-gray-200 bg-white px-4 py-3 text-sm font-medium leading-5 text-gray-900 transition-colors hover:bg-gray-50">
+                Sign-in
+            </a>
 
             <a href="#signup"
-                class="rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700">
+                class="inline-flex items-center justify-center rounded-[4px] bg-[linear-gradient(178deg,#5870f7_0%,#1c3ae3_100%)] px-4 py-3 text-sm font-medium leading-5 text-[#fafafa] shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.25),inset_0_0_4px_1.5px_rgba(255,255,255,0.1)] transition-opacity hover:opacity-95">
                 Create free account
             </a>
         </div>
@@ -47,16 +74,20 @@
     @if (isMenuOpen()) {
     <div id="mobile-navigation" class="border-t border-gray-100 bg-white px-6 py-5 md:hidden">
         <div class="flex flex-col gap-5">
-            <a href="#solutions" (click)="closeMenu()" class="text-sm font-medium text-gray-700">Product</a>
-            <a href="#pricing" (click)="closeMenu()" class="text-sm font-medium text-gray-700">Pricing</a>
-            <a href="#resources" (click)="closeMenu()" class="text-sm font-medium text-gray-700">Resources</a>
-            <a href="#documentation" (click)="closeMenu()" class="text-sm font-medium text-gray-700">Documentation</a>
+            <a href="#solutions" (click)="closeMenu()" class="text-[15px] font-medium text-[#444444]">Product</a>
+            <a href="#pricing" (click)="closeMenu()" class="text-[15px] font-medium text-[#444444]">Pricing</a>
+            <a href="#resources" (click)="closeMenu()" class="text-[15px] font-medium text-[#444444]">Resources</a>
+            <a href="#documentation" (click)="closeMenu()"
+                class="text-[15px] font-medium text-[#444444]">Documentation</a>
 
-            <div class="border-t border-gray-100 pt-5 flex flex-col gap-4">
-                <a href="#signin" (click)="closeMenu()" class="text-sm font-medium text-gray-700">Sign in</a>
+            <div class="flex flex-col gap-3 border-t border-gray-100 pt-5">
+                <a href="#signin" (click)="closeMenu()"
+                    class="rounded-[4px] border border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-900 hover:bg-gray-50">
+                    Sign-in
+                </a>
 
                 <a href="#signup" (click)="closeMenu()"
-                    class="rounded-lg bg-blue-600 px-5 py-3 text-center text-sm font-semibold text-white hover:bg-blue-700">
+                    class="rounded-[4px] bg-[linear-gradient(178deg,#5870f7_0%,#1c3ae3_100%)] px-4 py-3 text-center text-sm font-medium text-[#fafafa] shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.25),inset_0_0_4px_1.5px_rgba(255,255,255,0.1)]">
                     Create free account
                 </a>
             </div>
