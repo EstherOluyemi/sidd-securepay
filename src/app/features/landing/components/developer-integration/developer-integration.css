@@ -1,0 +1,16 @@
+.developer-card {
+    background-color: #0e1630;
+}
+
+.developer-card::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 0;
+    height: 45%;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px);
+    background-size: 10px 10px;
+    mask-image: linear-gradient(to top, black, transparent);
+    pointer-events: none;
+}
