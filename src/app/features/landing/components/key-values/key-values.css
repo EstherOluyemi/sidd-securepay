@@ -1,0 +1,12 @@
+.key-values-bg {
+  background: linear-gradient(180deg,
+      #f4f6f7 0%,
+      #e8f1ff 60%,
+      #e3edff 68%,
+      #ffffff 88%);
+}
+
+.side-dots {
+  background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
