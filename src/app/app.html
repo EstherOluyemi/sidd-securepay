@@ -10,5 +10,8 @@
   <app-sales-cta />
 </main>
 
-<app-footer />
-<app-cookie-consent />
+<app-footer
+  (openCookieSettings)="cookieConsent.openSettings()"
+/>
+
+<app-cookie-consent #cookieConsent />

@@ -1,53 +1,64 @@
 
+import { isPlatformBrowser, NgClass, NgOptimizedImage } from '@angular/common';
 import {
   AfterViewInit,
   Component,
+  computed,
   ElementRef,
+  inject,
   OnDestroy,
+  PLATFORM_ID,
   signal,
 } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
 
 @Component({
-  imports: [NgOptimizedImage],
+  imports: [NgClass, NgOptimizedImage],
   selector: 'app-business-results',
-  styleUrl: './business-results.css',
   templateUrl: './business-results.html',
 })
 export class BusinessResults implements AfterViewInit, OnDestroy {
-
   readonly customersCount = signal(0);
   readonly processedCount = signal(0);
+  readonly activityIndex = signal(0);
+  readonly activityLocations = [
+    'Lagos, Nigeria',
+    'Ibadan, Nigeria',
+    'Abuja, Nigeria',
+  ];
+  readonly activityLocation = computed(
+    () => this.activityLocations[this.activityIndex()],
+  );
 
-
-  private readonly customersTarget = 102_541;
+  private readonly customersTarget = 12_541;
   private readonly processedTarget = 300_450_999;
-
   private readonly animationDuration = 2500;
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly platformId = inject(PLATFORM_ID);
 
   private observer?: IntersectionObserver;
   private animationFrameId?: number;
-
-  constructor(private readonly host: ElementRef<HTMLElement>) { }
+  private activityIntervalId?: number;
+  private hasStarted = false;
+  private prefersReducedMotion = false;
 
   ngAfterViewInit(): void {
-
-    if (
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      this.setFinalValues();
+    if (!isPlatformBrowser(this.platformId)) {
       return;
     }
 
+    this.prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
     if (!('IntersectionObserver' in window)) {
-      this.animateCounters();
+      this.startAnimations();
       return;
     }
 
     this.observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          this.animateCounters();
+          this.startAnimations();
           this.observer?.disconnect();
         }
       },
@@ -55,6 +66,26 @@ export class BusinessResults implements AfterViewInit, OnDestroy {
     );
 
     this.observer.observe(this.host.nativeElement);
+  }
+
+  private startAnimations(): void {
+    if (this.hasStarted) {
+      return;
+    }
+
+    this.hasStarted = true;
+
+    if (this.prefersReducedMotion) {
+      this.setFinalValues();
+      return;
+    }
+
+    this.animateCounters();
+    this.activityIntervalId = window.setInterval(() => {
+      this.activityIndex.update(
+        (index) => (index + 1) % this.activityLocations.length,
+      );
+    }, 3200);
   }
 
   private animateCounters(): void {
@@ -92,6 +123,10 @@ export class BusinessResults implements AfterViewInit, OnDestroy {
 
     if (this.animationFrameId !== undefined) {
       cancelAnimationFrame(this.animationFrameId);
+    }
+
+    if (this.activityIntervalId !== undefined) {
+      window.clearInterval(this.activityIntervalId);
     }
   }
 }

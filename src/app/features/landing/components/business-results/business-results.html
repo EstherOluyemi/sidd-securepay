@@ -1,43 +1,48 @@
-<section class="business-results" aria-labelledby="business-results-heading">
-    <div class="business-results__content">
-        <div class="business-results__intro">
-            <p class="eyebrow">Our figures</p>
+<section class="overflow-hidden bg-gradient-to-b from-white to-[#f7f9ff] px-4 py-14 sm:px-5 sm:py-[4.5rem]" aria-labelledby="business-results-heading">
+    <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-2 min-[851px]:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] min-[851px]:gap-[clamp(2rem,5vw,5rem)]">
+        <div class="min-w-0">
+            <div class="mx-auto max-w-[540px] text-center min-[851px]:mx-0 min-[851px]:text-left">
+                <p class="text-xs font-semibold tracking-[0.12em] text-[#6254d9] uppercase">Our figures</p>
 
-            <h2 id="business-results-heading">
-                Driving scalable success with proven results
-            </h2>
+                <h2 id="business-results-heading" class="mt-4 text-[clamp(2rem,3vw,2.5rem)] leading-tight font-semibold text-gray-900">
+                    Driving scalable success with proven results
+                </h2>
 
-            <p class="description">
-                Empowering businesses with seamless payment solutions that
-                drive growth, efficiency and success.
-            </p>
+                <p class="mt-4 leading-[1.7] text-slate-500">
+                    Empowering businesses with scalable solutions that drive
+                    measurable growth and efficiency.
+                </p>
+            </div>
+
+            <div class="mt-10 flex flex-nowrap justify-center gap-[clamp(1.25rem,6vw,2rem)] text-center min-[851px]:justify-start min-[851px]:gap-[clamp(1.5rem,3.5vw,3.5rem)] min-[851px]:text-left" role="group" aria-label="SecurePay results">
+                <article>
+                    <p class="whitespace-nowrap text-[clamp(1.35rem,6vw,1.75rem)] leading-[1.1] font-bold text-[#5145cd] tabular-nums min-[851px]:text-[clamp(1.5rem,2.1vw,2rem)]" aria-live="off">
+                        {{ customersCount().toLocaleString('en-US') }}
+                    </p>
+                    <p class="mt-2 text-[0.7rem] font-semibold tracking-[0.06em] text-slate-500 uppercase">Customers</p>
+                </article>
+
+                <article>
+                    <p class="whitespace-nowrap text-[clamp(1.35rem,6vw,1.75rem)] leading-[1.1] font-bold text-[#5145cd] tabular-nums min-[851px]:text-[clamp(1.5rem,2.1vw,2rem)]" aria-live="off">
+                        {{ processedCount().toLocaleString('en-US') }}
+                    </p>
+                    <p class="mt-2 text-[0.7rem] font-semibold tracking-[0.06em] text-slate-500 uppercase">Processed</p>
+                </article>
+            </div>
         </div>
 
-        <div class="business-results__stats">
-            <article class="stat">
-                <p class="stat__number">
-                    {{ customersCount().toLocaleString() }}
-                </p>
-                <p class="stat__label">Customers</p>
-            </article>
+        <div class="relative mx-auto flex aspect-square w-full max-w-[500px] items-center justify-center animate-globe-float min-[851px]:max-w-[540px] motion-reduce:animate-none">
+            <img ngSrc="/images/securepay-globe.png" width="1320" height="1320"
+                alt="A luminous globe illustrating SecurePay's global payment activity" class="block h-auto w-full animate-globe-spin object-contain motion-reduce:animate-none" />
 
-            <article class="stat">
-                <p class="stat__number">
-                    {{ processedCount().toLocaleString() }}
-                </p>
-                <p class="stat__label">Processed</p>
-            </article>
-        </div>
-
-        <div class="globe-visual">
-            <div class="globe-visual__orbit" aria-hidden="true"></div>
-
-            <img ngSrc="/images/securepay-globe.png" width="1200" height="900"
-                alt="Globe illustration representing SecurePay's global payment activity" class="globe-visual__image" />
-
-            <div class="activity-notification">
-                <span class="activity-notification__dot"></span>
-                <p>New sales from Lagos, Nigeria</p>
+            <div class="absolute right-0 bottom-[8%] z-10 grid justify-items-end gap-1" role="group" aria-label="Recent sales activity">
+                @for (location of activityLocations; track location; let index = $index) {
+                <div class="flex items-center gap-2 rounded-[5px] border border-slate-200 bg-white px-2 py-1 text-[0.6rem] font-medium whitespace-nowrap text-gray-900 shadow-[0_6px_20px_rgb(15_23_42_/_10%)] transition-transform duration-300 sm:px-3 sm:py-2 sm:text-[0.68rem] motion-reduce:transition-none"
+                    [ngClass]="{ '-translate-x-2': activityIndex() === index, 'border-violet-700': activityIndex() === index }">
+                    <span class="size-1.5 shrink-0 rounded-full bg-green-500" aria-hidden="true"></span>
+                    <p>New sales from {{ location }}</p>
+                </div>
+                }
             </div>
         </div>
     </div>
