@@ -1,1 +1,44 @@
-<p>business-results works!</p>
+<section class="business-results" aria-labelledby="business-results-heading">
+    <div class="business-results__content">
+        <div class="business-results__intro">
+            <p class="eyebrow">Our figures</p>
+
+            <h2 id="business-results-heading">
+                Driving scalable success with proven results
+            </h2>
+
+            <p class="description">
+                Empowering businesses with seamless payment solutions that
+                drive growth, efficiency and success.
+            </p>
+        </div>
+
+        <div class="business-results__stats">
+            <article class="stat">
+                <p class="stat__number">
+                    {{ customersCount().toLocaleString() }}
+                </p>
+                <p class="stat__label">Customers</p>
+            </article>
+
+            <article class="stat">
+                <p class="stat__number">
+                    {{ processedCount().toLocaleString() }}
+                </p>
+                <p class="stat__label">Processed</p>
+            </article>
+        </div>
+
+        <div class="globe-visual">
+            <div class="globe-visual__orbit" aria-hidden="true"></div>
+
+            <img ngSrc="/images/securepay-globe.png" width="1200" height="900"
+                alt="Globe illustration representing SecurePay's global payment activity" class="globe-visual__image" />
+
+            <div class="activity-notification">
+                <span class="activity-notification__dot"></span>
+                <p>New sales from Lagos, Nigeria</p>
+            </div>
+        </div>
+    </div>
+</section>

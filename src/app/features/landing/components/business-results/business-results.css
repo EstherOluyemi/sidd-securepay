@@ -1,0 +1,164 @@
+.business-results {
+    overflow: hidden;
+    padding: 5rem 1.25rem;
+    background: #f8faff;
+}
+
+.business-results__content {
+    max-width: 1152px;
+    margin: 0 auto;
+}
+
+.business-results__intro {
+    max-width: 650px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.eyebrow {
+    color: #6254d9;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.business-results h2 {
+    margin-top: 1rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: #111827;
+}
+
+.description {
+    margin-top: 1rem;
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.business-results__stats {
+    display: flex;
+    justify-content: center;
+    gap: 5rem;
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.stat__number {
+    color: #5145cd;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat__label {
+    margin-top: 0.5rem;
+    color: #64748b;
+}
+
+.globe-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 700px;
+    margin: 3rem auto 0;
+}
+
+.globe-visual__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: globe-float 6s ease-in-out infinite;
+}
+
+.globe-visual__orbit {
+    position: absolute;
+    width: 85%;
+    aspect-ratio: 1;
+    border: 1px solid rgb(99 102 241 / 15%);
+    border-radius: 50%;
+    animation: orbit-rotate 18s linear infinite;
+}
+
+.activity-notification {
+    position: absolute;
+    right: 0;
+    bottom: 15%;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    background: white;
+    box-shadow: 0 8px 30px rgb(15 23 42 / 8%);
+    font-size: 0.8rem;
+}
+
+.activity-notification__dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: notification-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes globe-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes orbit-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes notification-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.45;
+        transform: scale(0.8);
+    }
+}
+
+@media (max-width: 640px) {
+    .business-results__stats {
+        gap: 2rem;
+    }
+
+    .activity-notification {
+        right: 0;
+        bottom: 5%;
+        font-size: 0.65rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .globe-visual__image,
+    .globe-visual__orbit,
+    .activity-notification__dot {
+        animation: none;
+    }
+}
