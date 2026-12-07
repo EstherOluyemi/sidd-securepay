@@ -1,14 +1,6 @@
 <app-navbar />
 
-<main>
-  <app-hero />
-  <app-trusted-brands />
-  <app-key-values />
-  <app-developer-integration />
-  <app-business-results />
-  <app-testimonials />
-  <app-sales-cta />
-</main>
+<router-outlet />
 
 <app-footer
   (openCookieSettings)="cookieConsent.openSettings()"

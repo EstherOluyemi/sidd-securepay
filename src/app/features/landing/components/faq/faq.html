@@ -1,0 +1,71 @@
+<section
+  id="faq"
+  class="bg-white px-5 py-20 sm:px-8 lg:py-28"
+  aria-labelledby="faq-heading"
+>
+  <div class="mx-auto max-w-3xl">
+
+    <header class="mb-12 text-center">
+      <span class="text-sm font-semibold tracking-wide text-[#5870f7]">
+        FAQ
+      </span>
+
+      <h2
+        id="faq-heading"
+        class="mt-3 text-3xl font-semibold tracking-tight text-[#111827] sm:text-4xl"
+      >
+        Frequently Asked Questions
+      </h2>
+
+      <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-[#777777]">
+        Find answers to common questions about SecurePay and its payment solutions.
+      </p>
+    </header>
+
+    <div class="divide-y divide-[#eeeeee] border-y border-[#eeeeee]">
+      @for (faq of faqs; track faq.question; let i = $index) {
+        <article class="py-1">
+
+          <h3>
+            <button
+              type="button"
+              class="flex w-full cursor-pointer items-center justify-between gap-5 py-5 text-left text-base font-semibold text-[#222222] transition-colors hover:text-[#5870f7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5870f7] sm:text-lg"
+              [attr.aria-expanded]="expandedIndex() === i"
+              [attr.aria-controls]="'faq-answer-' + i"
+              (click)="toggleFaq(i)"
+            >
+              <span>{{ faq.question }}</span>
+
+              <svg
+                class="h-5 w-5 shrink-0 text-[#777777] transition-transform duration-300 motion-reduce:transition-none"
+                [class.rotate-180]="expandedIndex() === i"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+
+          @if (expandedIndex() === i) {
+            <div
+              [id]="'faq-answer-' + i"
+              class="pb-6 pr-8 text-sm leading-7 text-[#777777] sm:text-base"
+              role="region"
+              [attr.aria-labelledby]="'faq-question-' + i"
+            >
+              {{ faq.answer }}
+            </div>
+          }
+
+        </article>
+      }
+    </div>
+
+  </div>
+</section>

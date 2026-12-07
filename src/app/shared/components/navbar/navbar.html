@@ -17,10 +17,16 @@
                 </svg>
             </a>
 
-            <a href="#pricing"
-                class="font-['Inter',sans-serif] text-[15px] font-medium tracking-[-0.01em] text-[#444444] transition-colors duration-300 hover:text-[#5b71eb]">
-                Pricing
+            
+            <a
+            routerLink="/pricing"
+            routerLinkActive="text-[#5b71eb]"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="cursor-pointer font-['Inter',sans-serif] text-[15px] font-medium tracking-[-0.01em] text-[#444444] transition-colors duration-300 hover:text-[#5b71eb]"
+            >
+            Pricing
             </a>
+
 
             <a href="#resources"
                 class="inline-flex items-center gap-1.5 font-['Inter',sans-serif] text-[15px] font-medium tracking-[-0.01em] text-[#444444] transition-colors duration-300 hover:text-[#5b71eb]">
