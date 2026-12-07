@@ -1,0 +1,121 @@
+.results-section {
+  background: linear-gradient(
+    180deg,
+    #ffffff 10%,
+    #e8f1ff 58%,
+    #e6eaff 69%,
+    #e3edff 78%,
+    #f4f6f7 100%
+  );
+}
+
+.globe-glow {
+  background: radial-gradient(
+    circle,
+    rgba(91, 113, 235, 0.24) 0%,
+    rgba(148, 162, 254, 0.1) 48%,
+    transparent 72%
+  );
+  animation: glow-breathe 7s ease-in-out infinite;
+}
+
+.globe-image {
+  animation: globe-drift 10s ease-in-out infinite;
+  will-change: transform;
+}
+
+.globe-sheen {
+  background: linear-gradient(
+    105deg,
+    transparent 28%,
+    rgba(148, 162, 254, 0.14) 46%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(148, 162, 254, 0.1) 54%,
+    transparent 72%
+  );
+  animation: meridian-sweep 7.5s linear infinite;
+}
+
+.globe-beacon {
+  animation: beacon-ping 2.6s ease-out infinite;
+}
+
+.activity-float-1 {
+  animation: badge-float 5.5s ease-in-out infinite;
+}
+
+.activity-float-2 {
+  animation: badge-float 5.5s ease-in-out 0.9s infinite;
+}
+
+.activity-float-3 {
+  animation: badge-float 5.5s ease-in-out 1.8s infinite;
+}
+
+@keyframes globe-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.8deg) scale(1.012);
+  }
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes meridian-sweep {
+  0% {
+    transform: translateX(-65%) rotate(-8deg);
+  }
+  100% {
+    transform: translateX(65%) rotate(-8deg);
+  }
+}
+
+@keyframes beacon-ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.9);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes badge-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .globe-glow,
+  .globe-image,
+  .globe-sheen,
+  .globe-beacon,
+  .activity-float-1,
+  .activity-float-2,
+  .activity-float-3 {
+    animation: none;
+  }
+}

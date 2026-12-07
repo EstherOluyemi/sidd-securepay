@@ -1,0 +1,12 @@
+.sales-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.sales-banner-bg {
+  background:
+    radial-gradient(circle at 12% 24%, rgba(125, 211, 252, 0.92) 0%, transparent 42%),
+    radial-gradient(circle at 86% 82%, rgba(103, 232, 249, 0.85) 0%, transparent 45%),
+    radial-gradient(circle at 48% 50%, rgba(99, 102, 241, 0.65) 0%, transparent 65%),
+    linear-gradient(135deg, #2541e8 0%, #3b5bfd 48%, #1d39d8 100%);
+}

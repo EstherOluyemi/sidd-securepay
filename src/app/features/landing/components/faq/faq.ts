@@ -1,4 +1,10 @@
-import { Component, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  QueryList,
+  ViewChildren,
+  signal,
+} from '@angular/core';
 
 interface FaqItem {
   question: string;
@@ -12,6 +18,9 @@ interface FaqItem {
   templateUrl: './faq.html',
 })
 export class Faq {
+  @ViewChildren('faqButton')
+  private faqButtons?: QueryList<ElementRef<HTMLButtonElement>>;
+
   readonly expandedIndex = signal<number | null>(null);
 
   readonly faqs: FaqItem[] = [
@@ -46,5 +55,34 @@ export class Faq {
     this.expandedIndex.update((current) =>
       current === index ? null : index,
     );
+  }
+
+  onQuestionKeydown(event: KeyboardEvent, index: number): void {
+    const buttons = this.faqButtons?.toArray();
+    if (!buttons?.length) {
+      return;
+    }
+
+    let nextIndex: number | null = null;
+
+    switch (event.key) {
+      case 'ArrowDown':
+        nextIndex = (index + 1) % buttons.length;
+        break;
+      case 'ArrowUp':
+        nextIndex = (index - 1 + buttons.length) % buttons.length;
+        break;
+      case 'Home':
+        nextIndex = 0;
+        break;
+      case 'End':
+        nextIndex = buttons.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    buttons[nextIndex]?.nativeElement.focus();
   }
 }

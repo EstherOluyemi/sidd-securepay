@@ -1,9 +1,9 @@
 <section id="key-values" class="key-values-bg px-4 pt-16 sm:px-8 sm:pt-24">
     <div class="mx-auto max-w-6xl">
 
-        <div class="flex flex-col justify-between gap-6 px-4 md:flex-row md:items-end md:px-16">
+        <div class="flex flex-col justify-between gap-6 px-4 md:flex-row md:items-end md:px-8 lg:px-16">
             <div>
-                <p class="text-sm font-medium text-gray-500">Our key values</p>
+                <p class="font-mono text-sm font-medium text-gray-600">Our key values</p>
 
                 <h2 class="mt-3 text-3xl font-medium leading-tight tracking-tight text-gray-900 sm:text-4xl">
                     Seamless. Secure. Smart.
@@ -35,7 +35,7 @@
                     class="grid grid-cols-1 divide-y divide-indigo-100 border-y border-indigo-100 md:grid-cols-3 md:divide-x md:divide-y-0">
 
                     @for (card of cards; track card.id) {
-                    <article class="flex flex-col items-start gap-6 p-8 sm:p-10">
+                    <article class="flex flex-col items-start gap-6 p-6 md:p-7 lg:p-10">
 
                         <div class="text-indigo-500" aria-hidden="true">
                             @switch (card.id) {
@@ -75,7 +75,7 @@
                             <h3 class="text-lg font-semibold text-gray-900">
                                 {{ card.title }}
                             </h3>
-                            <p class="mt-2 text-sm leading-6 text-gray-500">
+                            <p class="mt-2 text-sm leading-6 text-gray-600">
                                 {{ card.description }}
                             </p>
                         </div>

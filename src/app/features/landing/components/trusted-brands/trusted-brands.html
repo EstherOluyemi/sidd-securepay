@@ -1,26 +1,26 @@
 <section class="border-b border-gray-100 bg-white px-4 py-8 sm:px-8">
     <div class="mx-auto flex max-w-6xl flex-col items-center gap-4">
 
-        <p class="text-center text-xs font-light uppercase tracking-widest text-gray-500">
+        <p class="font-brand text-center text-xs font-light uppercase tracking-widest text-gray-600">
             Brands that trust us
         </p>
 
         <div class="brands-fade w-full max-w-5xl overflow-hidden py-2">
             <div class="brands-track flex w-max items-center">
 
-                <ul class="flex shrink-0 items-center gap-16 pr-16">
+                <ul class="flex shrink-0 items-center gap-10 pr-10 sm:gap-16 sm:pr-16">
                     @for (brand of brands; track brand.name) {
                     <li class="shrink-0">
-                        <img [src]="brand.src" [alt]="brand.name"
+                        <img [ngSrc]="brand.src" [width]="brand.width" [height]="brand.height" [alt]="brand.name"
                             [class]="'w-auto object-contain opacity-80 grayscale transition-opacity hover:opacity-100 ' + brand.heightClass" />
                     </li>
                     }
                 </ul>
 
-                <ul class="flex shrink-0 items-center gap-16 pr-16" aria-hidden="true">
+                <ul class="flex shrink-0 items-center gap-10 pr-10 sm:gap-16 sm:pr-16" aria-hidden="true">
                     @for (brand of brands; track brand.name) {
                     <li class="shrink-0">
-                        <img [src]="brand.src" alt=""
+                        <img [ngSrc]="brand.src" [width]="brand.width" [height]="brand.height" alt=""
                             [class]="'w-auto object-contain opacity-80 grayscale transition-opacity hover:opacity-100 ' + brand.heightClass" />
                     </li>
                     }

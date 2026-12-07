@@ -6,7 +6,7 @@
   <div class="mx-auto max-w-3xl">
 
     <header class="mb-12 text-center">
-      <span class="text-sm font-semibold tracking-wide text-[#5870f7]">
+      <span class="text-sm font-semibold tracking-wide text-indigo-600">
         FAQ
       </span>
 
@@ -17,7 +17,7 @@
         Frequently Asked Questions
       </h2>
 
-      <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-[#777777]">
+      <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-gray-600">
         Find answers to common questions about SecurePay and its payment solutions.
       </p>
     </header>
@@ -28,11 +28,14 @@
 
           <h3>
             <button
+              #faqButton
               type="button"
+              [id]="'faq-question-' + i"
               class="flex w-full cursor-pointer items-center justify-between gap-5 py-5 text-left text-base font-semibold text-[#222222] transition-colors hover:text-[#5870f7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5870f7] sm:text-lg"
               [attr.aria-expanded]="expandedIndex() === i"
               [attr.aria-controls]="'faq-answer-' + i"
               (click)="toggleFaq(i)"
+              (keydown)="onQuestionKeydown($event, i)"
             >
               <span>{{ faq.question }}</span>
 
@@ -55,7 +58,7 @@
           @if (expandedIndex() === i) {
             <div
               [id]="'faq-answer-' + i"
-              class="pb-6 pr-8 text-sm leading-7 text-[#777777] sm:text-base"
+              class="pb-6 pr-8 text-sm leading-7 text-gray-600 sm:text-base"
               role="region"
               [attr.aria-labelledby]="'faq-question-' + i"
             >

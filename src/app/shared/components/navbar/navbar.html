@@ -1,61 +1,55 @@
 <header class="sticky top-0 z-30 w-full bg-white">
-    <nav class="relative mx-auto flex h-21 max-w-[1200px] items-center justify-between px-6"
+    <nav class="relative mx-auto flex h-20 max-w-6xl items-center justify-between px-6"
         aria-label="Main navigation">
 
-        <a href="#top" aria-label="SecurePay home" (click)="closeMenu()" class="shrink-0">
-            <img src="/images/securepay-logo.png" alt="SecurePay" width="772" height="158"
-                class="h-[27px] w-[132px] object-contain" />
+        <a routerLink="/" aria-label="SecurePay home" (click)="closeMenu()" class="shrink-0">
+            <img ngSrc="/images/securepay-logo.png" alt="SecurePay" width="772" height="158" priority
+                class="h-7 w-auto object-contain" />
         </a>
 
-        <div class="hidden items-center gap-6 md:flex">
-            <a href="#solutions"
-                class="inline-flex items-center gap-1.5 font-['Inter',sans-serif] text-[15px] font-medium tracking-[-0.01em] text-[#444444] transition-colors duration-300 hover:text-[#5b71eb]">
+        <div class="hidden items-center gap-6 font-nav lg:flex">
+            <a href="#key-values"
+                class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-700 transition-colors hover:text-indigo-600">
                 <span>Product</span>
-                <svg class="h-3.5 w-3.5 text-[#aaaaaa]" viewBox="0 0 14 14" fill="none" stroke="currentColor"
+                <svg class="h-3.5 w-3.5 text-gray-400" viewBox="0 0 14 14" fill="none" stroke="currentColor"
                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M3 5.5 7 9.5l4-4" />
                 </svg>
             </a>
 
-            
-            <a
-            routerLink="/pricing"
-            routerLinkActive="text-[#5b71eb]"
-            [routerLinkActiveOptions]="{ exact: true }"
-            class="cursor-pointer font-['Inter',sans-serif] text-[15px] font-medium tracking-[-0.01em] text-[#444444] transition-colors duration-300 hover:text-[#5b71eb]"
-            >
-            Pricing
+            <a routerLink="/pricing" routerLinkActive="text-indigo-600" [routerLinkActiveOptions]="{ exact: true }"
+                class="text-sm font-medium text-gray-700 transition-colors hover:text-indigo-600">
+                Pricing
             </a>
 
-
-            <a href="#resources"
-                class="inline-flex items-center gap-1.5 font-['Inter',sans-serif] text-[15px] font-medium tracking-[-0.01em] text-[#444444] transition-colors duration-300 hover:text-[#5b71eb]">
+            <a href="#faq"
+                class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-700 transition-colors hover:text-indigo-600">
                 <span>Resources</span>
-                <svg class="h-3.5 w-3.5 text-[#aaaaaa]" viewBox="0 0 14 14" fill="none" stroke="currentColor"
+                <svg class="h-3.5 w-3.5 text-gray-400" viewBox="0 0 14 14" fill="none" stroke="currentColor"
                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M3 5.5 7 9.5l4-4" />
                 </svg>
             </a>
 
-            <a href="#documentation"
-                class="font-['Inter',sans-serif] text-[15px] font-medium tracking-[-0.01em] text-[#444444] transition-colors duration-300 hover:text-[#5b71eb]">
+            <a href="https://docs.getsecurepay.ai/" target="_blank" rel="noopener noreferrer"
+                class="text-sm font-medium text-gray-700 transition-colors hover:text-indigo-600">
                 Documentation
             </a>
         </div>
 
-        <div class="hidden items-center gap-4 md:flex">
+        <div class="hidden items-center gap-4 lg:flex">
             <a href="#signin"
-                class="inline-flex w-[100px] items-center justify-center rounded-[4px] border border-gray-200 bg-white px-4 py-3 text-sm font-medium leading-5 text-gray-900 transition-colors hover:bg-gray-50">
+                class="inline-flex min-w-24 items-center justify-center rounded border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-50">
                 Sign-in
             </a>
 
             <a href="#signup"
-                class="inline-flex items-center justify-center rounded-[4px] bg-[linear-gradient(178deg,#5870f7_0%,#1c3ae3_100%)] px-4 py-3 text-sm font-medium leading-5 text-[#fafafa] shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.25),inset_0_0_4px_1.5px_rgba(255,255,255,0.1)] transition-opacity hover:opacity-95">
+                class="inline-flex items-center justify-center rounded bg-linear-to-b from-indigo-500 to-blue-700 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-95">
                 Create free account
             </a>
         </div>
 
-        <button type="button" class="rounded-lg p-2 text-gray-700 hover:bg-gray-100 md:hidden" (click)="toggleMenu()"
+        <button type="button" class="rounded-lg p-2 text-gray-700 hover:bg-gray-100 lg:hidden" (click)="toggleMenu()"
             [attr.aria-expanded]="isMenuOpen()" aria-controls="mobile-navigation"
             [attr.aria-label]="isMenuOpen() ? 'Close navigation menu' : 'Open navigation menu'">
             @if (isMenuOpen()) {
@@ -78,22 +72,23 @@
     </nav>
 
     @if (isMenuOpen()) {
-    <div id="mobile-navigation" class="border-t border-gray-100 bg-white px-6 py-5 md:hidden">
-        <div class="flex flex-col gap-5">
-            <a href="#solutions" (click)="closeMenu()" class="text-[15px] font-medium text-[#444444]">Product</a>
-            <a href="#pricing" (click)="closeMenu()" class="text-[15px] font-medium text-[#444444]">Pricing</a>
-            <a href="#resources" (click)="closeMenu()" class="text-[15px] font-medium text-[#444444]">Resources</a>
-            <a href="#documentation" (click)="closeMenu()"
-                class="text-[15px] font-medium text-[#444444]">Documentation</a>
+    <div id="mobile-navigation" class="border-t border-gray-100 bg-white px-6 py-5 lg:hidden">
+        <div class="flex flex-col gap-5 font-nav">
+            <a href="#key-values" (click)="closeMenu()" class="text-sm font-medium text-gray-700">Product</a>
+            <a routerLink="/pricing" routerLinkActive="text-indigo-600" (click)="closeMenu()"
+                class="text-sm font-medium text-gray-700">Pricing</a>
+            <a href="#faq" (click)="closeMenu()" class="text-sm font-medium text-gray-700">Resources</a>
+            <a href="https://docs.getsecurepay.ai/" target="_blank" rel="noopener noreferrer" (click)="closeMenu()"
+                class="text-sm font-medium text-gray-700">Documentation</a>
 
             <div class="flex flex-col gap-3 border-t border-gray-100 pt-5">
                 <a href="#signin" (click)="closeMenu()"
-                    class="rounded-[4px] border border-gray-200 bg-white px-4 py-3 text-center text-sm font-medium text-gray-900 hover:bg-gray-50">
+                    class="rounded border border-gray-200 bg-white px-4 py-2.5 text-center text-sm font-medium text-gray-900 hover:bg-gray-50">
                     Sign-in
                 </a>
 
                 <a href="#signup" (click)="closeMenu()"
-                    class="rounded-[4px] bg-[linear-gradient(178deg,#5870f7_0%,#1c3ae3_100%)] px-4 py-3 text-center text-sm font-medium text-[#fafafa] shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.25),inset_0_0_4px_1.5px_rgba(255,255,255,0.1)]">
+                    class="rounded bg-linear-to-b from-indigo-500 to-blue-700 px-4 py-2.5 text-center text-sm font-medium text-white shadow-sm">
                     Create free account
                 </a>
             </div>
