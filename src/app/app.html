@@ -1,9 +1,14 @@
 <app-navbar />
 
-<router-outlet />
-
-<app-footer
-  (openCookieSettings)="cookieConsent.openSettings()"
+<router-outlet
+  (activate)="onRouteActivate()"
+  (deactivate)="onRouteDeactivate()"
 />
+
+@if (isRouteActive()) {
+  <app-footer
+    (openCookieSettings)="cookieConsent.openSettings()"
+  />
+}
 
 <app-cookie-consent #cookieConsent />
