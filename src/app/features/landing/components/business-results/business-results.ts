@@ -41,7 +41,7 @@ export class BusinessResults implements AfterViewInit, OnDestroy {
     },
   ];
 
-  private readonly customersTarget = 102_541;
+  private readonly customersTarget = 12_541;
   private readonly processedTarget = 300_450_999;
 
   private readonly animationDuration = 2500;
