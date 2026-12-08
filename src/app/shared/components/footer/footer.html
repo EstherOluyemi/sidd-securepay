@@ -5,7 +5,7 @@
 
       <div class="lg:col-span-5">
         <a routerLink="/" aria-label="SecurePay home" class="inline-block">
-          <img ngSrc="/images/securepay-logo.png" alt="SecurePay" width="772" height="158"
+          <img ngSrc="/images/secure-pay-logo.webp" alt="SecurePay" width="772" height="158"
             class="h-7 w-auto object-contain" />
         </a>
 
@@ -68,15 +68,15 @@
         <div>
           <h3 class="mb-5 text-sm font-semibold text-gray-900">Products</h3>
           <ul class="space-y-3.5 text-sm text-gray-500">
-            <li><a href="#key-values" class="transition-colors hover:text-indigo-600">Billing and Invoicing</a></li>
-            <li><a href="#key-values" class="transition-colors hover:text-indigo-600">Settlement</a></li>
-            <li><a href="#key-values" class="transition-colors hover:text-indigo-600">Payment with transfer</a></li>
+            <li><a routerLink="/" fragment="key-values" class="transition-colors hover:text-indigo-600">Billing and Invoicing</a></li>
+            <li><a routerLink="/" fragment="key-values" class="transition-colors hover:text-indigo-600">Settlement</a></li>
+            <li><a routerLink="/" fragment="key-values" class="transition-colors hover:text-indigo-600">Payment with transfer</a></li>
             <li class="flex items-center gap-2">
-              <a href="#key-values" class="transition-colors hover:text-indigo-600">Payment Link</a>
+              <a routerLink="/" fragment="key-values" class="transition-colors hover:text-indigo-600">Payment Link</a>
               <span class="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800">Soon</span>
             </li>
             <li class="flex items-center gap-2">
-              <a href="#key-values" class="transition-colors hover:text-indigo-600">Direct Debit</a>
+              <a routerLink="/" fragment="key-values" class="transition-colors hover:text-indigo-600">Direct Debit</a>
               <span class="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800">Soon</span>
             </li>
           </ul>
@@ -86,7 +86,7 @@
           <h3 class="mb-5 text-sm font-semibold text-gray-900">Resources</h3>
           <ul class="space-y-3.5 text-sm text-gray-500">
             <li><a routerLink="/pricing" class="transition-colors hover:text-indigo-600">Pricing</a></li>
-            <li><a href="#footer" class="transition-colors hover:text-indigo-600">Contact</a></li>
+            <li><a routerLink="/" fragment="footer" class="transition-colors hover:text-indigo-600">Contact</a></li>
             <li><a href="#testimonials-heading" class="transition-colors hover:text-indigo-600">Blog</a></li>
           </ul>
         </div>

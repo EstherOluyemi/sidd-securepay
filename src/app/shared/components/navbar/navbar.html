@@ -8,7 +8,7 @@
         </a>
 
         <div class="hidden items-center gap-6 font-nav lg:flex">
-            <a href="#key-values"
+            <a href="#key-values" (click)="scrollToSection('key-values')"
                 class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-700 transition-colors hover:text-indigo-600">
                 <span>Product</span>
                 <svg class="h-3.5 w-3.5 text-gray-400" viewBox="0 0 14 14" fill="none" stroke="currentColor"
@@ -22,7 +22,7 @@
                 Pricing
             </a>
 
-            <a href="#faq"
+            <a href="#faq" (click)="scrollToSection('faq')"
                 class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-700 transition-colors hover:text-indigo-600">
                 <span>Resources</span>
                 <svg class="h-3.5 w-3.5 text-gray-400" viewBox="0 0 14 14" fill="none" stroke="currentColor"
@@ -74,10 +74,10 @@
     @if (isMenuOpen()) {
     <div id="mobile-navigation" class="border-t border-gray-100 bg-white px-6 py-5 lg:hidden">
         <div class="flex flex-col gap-5 font-nav">
-            <a href="#key-values" (click)="closeMenu()" class="text-sm font-medium text-gray-700">Product</a>
+            <a href="#key-values" (click)="scrollToSection('key-values')" class="text-sm font-medium text-gray-700">Product</a>
             <a routerLink="/pricing" routerLinkActive="text-indigo-600" (click)="closeMenu()"
                 class="text-sm font-medium text-gray-700">Pricing</a>
-            <a href="#faq" (click)="closeMenu()" class="text-sm font-medium text-gray-700">Resources</a>
+            <a href="#faq" (click)="scrollToSection('faq')" class="text-sm font-medium text-gray-700">Resources</a>
             <a href="https://docs.getsecurepay.ai/" target="_blank" rel="noopener noreferrer" (click)="closeMenu()"
                 class="text-sm font-medium text-gray-700">Documentation</a>
 
